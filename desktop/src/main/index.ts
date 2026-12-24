@@ -78,6 +78,7 @@ import {
   type InkInput,
 } from '../shared/annotations.js';
 import { describeApiError } from '../shared/api-error.js';
+import { clipTrendPapers } from '../shared/trend-papers.js';
 import { cloudSignedIn, createCloud } from './cloud.js';
 import { runGoogleLogin } from './google-login.js';
 import type { ScoreEvent, ScoreRequest } from './score-worker.js';
@@ -277,12 +278,14 @@ async function fillMissingReportTrends(projectId: string): Promise<void> {
     try {
       const res = await cloud.client.trends(
         project.summary,
-        papers.slice(0, 12).map((p) => ({
-          title: p.title,
-          abstract: p.abstract,
-          url: p.url,
-          published_at: p.published_at,
-        })),
+        clipTrendPapers(
+          papers.map((p) => ({
+            title: p.title,
+            abstract: p.abstract,
+            url: p.url,
+            published_at: p.published_at,
+          })),
+        ),
       );
       if (!res.ok) continue;
       const body = (await res.json()) as { summary?: string | null; themes?: string[] };
