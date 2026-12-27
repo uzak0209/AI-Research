@@ -32,6 +32,10 @@ models/
 manuscripts/
 notes/
 papers-pdf/
+# 作業フォルダ構成（ADR-0001）。チェックアウト内を作業フォルダにしても commit させない
+mypaper/
+candidates/
+references/
 
 # OS / エディタ
 .DS_Store
